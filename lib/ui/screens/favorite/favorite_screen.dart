@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:w6_small_homework/ui/states/settings_state.dart';
 
 import '../../../data/repositories/songs/song_repository.dart';
 import '../../../model/songs/song.dart';
@@ -17,10 +18,11 @@ class FavoriteScreen extends StatelessWidget {
     List<Song> songs = songRepository.fetchSongs();
  
     // 3 - Watch the globbal player state
-    PlayerState playerState = context.read<PlayerState>();
+    PlayerState playerState = context.watch<PlayerState>();
+    final appSettingsState = context.watch<AppSettingsState>();
 
     return Container(
-      
+      color: appSettingsState.settings.themeColor.color,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:w6_small_homework/ui/states/settings_state.dart';
  
 import '../../../data/repositories/songs/song_repository.dart';
 import '../../../model/songs/song.dart';
@@ -12,14 +13,16 @@ class LibraryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // 1- Read the global song repository
-    SongRepository songRepository = context.read<SongRepository>();
+    SongRepository songRepository = context.watch<SongRepository>();
     List<Song> songs = songRepository.fetchSongs();
+
+    final appSettingsState = context.watch<AppSettingsState>();
  
     // 3 - Watch the global player state
     PlayerState playerState = context.watch<PlayerState>();
 
     return Container(
-    
+    color: appSettingsState.settings.themeColor.color,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [

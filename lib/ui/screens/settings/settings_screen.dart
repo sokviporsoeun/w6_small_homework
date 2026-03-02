@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:w6_small_homework/ui/states/settings_state.dart';
  
 import '../../../model/settings/app_settings.dart';
 import '../../theme/theme.dart';
@@ -9,8 +11,10 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
- 
+    final appSettingsState = context.watch<AppSettingsState>();
+
     return Container(
+      color: appSettingsState.settings.themeColor.color,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
