@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:w6_small_homework/ui/states/settings_state.dart';
- 
+
 import '../../../model/settings/app_settings.dart';
+import '../../states/settings_state.dart';
 import '../../theme/theme.dart';
 import 'widget/theme_color_button.dart';
 
@@ -11,10 +11,10 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appSettingsState = context.watch<AppSettingsState>();
+    AppSettingsState settingsState = context.watch<AppSettingsState>();
 
     return Container(
-      color: appSettingsState.settings.themeColor.color,
+      color: settingsState.theme.backgroundColor,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
@@ -36,9 +36,9 @@ class SettingsScreen extends StatelessWidget {
                 .map(
                   (theme) => ThemeColorButton(
                     themeColor: theme,
-                    isSelected: false,
+                    isSelected: theme == settingsState.theme,
                     onTap: (value) {
-                      
+                      settingsState.changeTheme(theme);
                     },
                   ),
                 )
